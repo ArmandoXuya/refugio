@@ -1,0 +1,121 @@
+[
+  {
+    "id": "bibliadeloso",
+    "titulo": "Biblia del Oso (Casiodoro de Reina, 1569)",
+    "abreviatura": "OSO",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 1987610,
+    "archivo": "bibliadeloso.zip"
+  },
+  {
+    "id": "nuevo-testamento-pablo-besson",
+    "titulo": "Nuevo Testamento de Pablo Besson (1919)",
+    "abreviatura": "BES",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 720423,
+    "archivo": "nuevo-testamento-pablo-besson.zip"
+  },
+  {
+    "id": "la-biblia-version-hispanoamericana",
+    "titulo": "Nuevo Testamento Versión Hispano-Americana (1916)",
+    "abreviatura": "VHA",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 730300,
+    "archivo": "la-biblia-version-hispanoamericana.zip"
+  },
+  {
+    "id": "la-biblia-reina-valera-1865",
+    "titulo": "Reina-Valera 1865",
+    "abreviatura": "RV1865",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 1966277,
+    "archivo": "la-biblia-reina-valera-1865.zip"
+  },
+  {
+    "id": "la-biblia-reina-valera-1909-con-numeros-strong",
+    "titulo": "Reina-Valera 1909 con números Strong",
+    "abreviatura": "RV1909+",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 2799405,
+    "archivo": "la-biblia-reina-valera-1909-con-numeros-strong.zip",
+    "strong": true
+  },
+  {
+    "id": "vm-version-moderna-1929",
+    "titulo": "Versión Moderna de H. B. Pratt (1929)",
+    "abreviatura": "VM",
+    "tipo": "bbl",
+    "idioma": "es",
+    "tamano": 2501149,
+    "archivo": "vm-version-moderna-1929.zip"
+  },
+  {
+    "id": "joseph-smith-translation",
+    "titulo": "Joseph Smith Translation (1867)",
+    "abreviatura": "JST",
+    "tipo": "bbl",
+    "idioma": "en",
+    "tamano": 2369822,
+    "archivo": "joseph-smith-translation.zip"
+  },
+  {
+    "id": "kjv+",
+    "titulo": "King James Version con números Strong",
+    "abreviatura": "KJV+",
+    "tipo": "bbl",
+    "idioma": "en",
+    "tamano": 3084848,
+    "archivo": "kjv+.zip",
+    "strong": true
+  },
+  {
+    "id": "bdb",
+    "titulo": "Brown-Driver-Briggs: definiciones hebreas (inglés)",
+    "abreviatura": "BDB",
+    "tipo": "dct",
+    "idioma": "en",
+    "tamano": 769524,
+    "archivo": "bdb.zip"
+  },
+  {
+    "id": "strong",
+    "titulo": "Diccionario Strong hebreo y griego (inglés)",
+    "abreviatura": "STRONG",
+    "tipo": "dct",
+    "idioma": "en",
+    "tamano": 1173628,
+    "archivo": "strong.zip"
+  },
+  {
+    "id": "smith",
+    "titulo": "Smith's Bible Dictionary (inglés)",
+    "abreviatura": "SMITH",
+    "tipo": "dct",
+    "idioma": "en",
+    "tamano": 1321185,
+    "archivo": "smith.zip"
+  },
+  {
+    "id": "jfb",
+    "titulo": "Comentario Jamieson-Fausset-Brown (inglés)",
+    "abreviatura": "JFB",
+    "tipo": "cmt",
+    "idioma": "en",
+    "tamano": 6183582,
+    "archivo": "jfb.zip"
+  },
+  {
+    "id": "tsk",
+    "titulo": "Treasury of Scripture Knowledge (inglés)",
+    "abreviatura": "TSK",
+    "tipo": "cmt",
+    "idioma": "en",
+    "tamano": 5733992,
+    "archivo": "tsk.zip"
+  }
+]
