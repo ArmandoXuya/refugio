@@ -1,13 +1,10 @@
 {
-  "version": "1.0.6",
-  "codigo": 7,
+  "version": "1.0.7",
+  "codigo": 8,
   "fecha": "2026-12-10",
   "notas": [
-    "Nuevo lector de libros y devocionales; el devocional del día sale en Hoy",
-    "Elige la versión con un buscador, también cuando tienes una sola en pantalla",
-    "Nuevo menú para escoger 1, 2, 3 o 4 versiones de un toque",
-    "Léxico: busca en todos tus diccionarios a la vez",
-    "Mejora en busqueda de libro verso y capitulo"
+    "Leer:Bug de busqueda de libros y menos clic",
+    "Bug al instalar bibliotecas desde Zip"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.0.6/Refugio-1.0.6.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.0.7/Refugio-1.0.7.apk"
 }
