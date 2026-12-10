@@ -1,0 +1,15 @@
+{
+  "version": "1.0.1",
+  "codigo": 2,
+  "fecha": "2026-12-10",
+  "notas": [
+    "Títulos de sección: los de tu Biblia y, si no trae, más de 2,000 títulos de Refugio (se pueden apagar en Ajustes)",
+    "Los encabezados de los Salmos se ven en cursiva, separados del texto",
+    "Botón para agregar los widgets a tu pantalla de inicio",
+    "Refugio detecta Biblias repetidas aunque el archivo tenga otro nombre",
+    "Nueva pantalla de formatos compatibles en la Biblioteca",
+    "Respaldos en Google Drive para todos",
+    "Refugio te avisa cuando hay una versión nueva"
+  ],
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.0.1/Refugio-1.0.1.apk"
+}
