@@ -1,0 +1,1 @@
+import{Hn as at,Vn as J}from"./main-WLLAH2K5.js";export{at as createGesture};
