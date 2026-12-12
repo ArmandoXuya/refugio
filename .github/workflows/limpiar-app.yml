@@ -1,0 +1,56 @@
+# Refugio · limpieza automática de la versión web
+# Cada vez que subes una carpeta "app" nueva, GitHub borra solito los archivos viejos
+# que ya no usa la app (los que no aparecen en la lista de app/sw.js).
+# También lo puedes correr a mano: pestaña Actions → "Limpiar app web" → Run workflow.
+name: Limpiar app web
+
+on:
+  push:
+    paths: ['app/sw.js']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Borrar archivos que la app ya no usa
+        run: |
+          cat > /tmp/limpiar.mjs <<'FIN'
+          import { readFileSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
+          import { join, relative } from 'node:path';
+          if (!existsSync('app/sw.js')) { console.log('No hay app/sw.js: nada que hacer'); process.exit(0); }
+          const sw = readFileSync('app/sw.js', 'utf8');
+          const m = sw.match(/const ARCHIVOS = (\[[\s\S]*?\]);/);
+          if (!m) { console.log('No encontré la lista de archivos en sw.js: no borro nada'); process.exit(0); }
+          const usados = new Set(JSON.parse(m[1]).map((f) => f.replace(/^\.\//, '')));
+          if (usados.size < 5) { console.log('La lista se ve incompleta: no borro nada'); process.exit(0); }
+          for (const f of ['sw.js', '404.html', 'index.html']) usados.add(f);
+          let borrados = 0;
+          (function recorrer(d) {
+            for (const n of readdirSync(d)) {
+              const r = join(d, n);
+              if (statSync(r).isDirectory()) { recorrer(r); continue; }
+              const rel = relative('app', r).split('\\').join('/');
+              if (!usados.has(rel)) { rmSync(r); borrados++; console.log('🗑️  ' + rel); }
+            }
+          })('app');
+          console.log(`✅ Listo: ${borrados} archivos viejos borrados`);
+          FIN
+          node /tmp/limpiar.mjs
+
+      - name: Guardar la limpieza
+        run: |
+          git config user.name "Refugio (limpieza automática)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app
+          if git diff --cached --quiet; then
+            echo "No había nada que limpiar"
+          else
+            git commit -m "Limpieza automática: archivos viejos de la app web"
+            git push
+          fi
