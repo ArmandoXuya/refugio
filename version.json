@@ -1,10 +1,11 @@
 {
-  "version": "1.0.9",
-  "codigo": 10,
+  "version": "1.1.0",
+  "codigo": 11,
   "fecha": "2026-12-11",
   "notas": [
-    "Compartir con Refugio",
-    "instalar desde WS"
+    "- Comparador como panel: tus versiones lado a lado, versículo por versículo.",
+    "- Las citas de comentarios y libros ahora se tocan y se ven al instante.",
+    "- Leer más cómodo: te quedas en tu versículo al cambiar de Biblia y se marca dónde vas."
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.0.9/Refugio-1.0.9.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.1.0/Refugio-1.1.0.apk"
 }
