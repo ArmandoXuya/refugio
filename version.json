@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.1",
   "codigo": 13,
   "fecha": "2026-12-13",
   "notas": [
     " - Arreglo modo estudio",
     "- Ya no recarga el capítulo cuando solo se guarda un ajuste."
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.1.1/Refugio-1.1.1.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.1/Refugio-1.2.1.apk"
 }
