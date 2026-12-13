@@ -1,1 +1,0 @@
-import{Gn as J,Kn as at}from"./main-LV3PVYBS.js";export{at as createGesture};
