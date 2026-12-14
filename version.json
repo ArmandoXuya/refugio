@@ -1,10 +1,10 @@
 {
-  "version": "1.2.1",
-  "codigo": 14,
-  "fecha": "2026-12-13",
+  "version": "1.2.2",
+  "codigo": 15,
+  "fecha": "2026-12-14",
   "notas": [
-    " - Arreglo modo estudio",
-    "- Ya no recarga el capítulo cuando solo se guarda un ajuste."
+    " - Elige los temas de tu versículo diario: fe, consuelo, fortaleza, esperanza y más.",
+    " - La notificación diaria ahora llega a la hora exacta que tú quieras."
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.1/Refugio-1.2.1.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.2/Refugio-1.2.2.apk"
 }
