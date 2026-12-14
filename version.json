@@ -1,10 +1,11 @@
 {
-  "version": "1.2.2",
-  "codigo": 15,
+  "version": "1.2.3",
+  "codigo": 16,
   "fecha": "2026-12-14",
   "notas": [
-    " - Elige los temas de tu versículo diario: fe, consuelo, fortaleza, esperanza y más.",
-    " - La notificación diaria ahora llega a la hora exacta que tú quieras."
+    " - 🎧 Audiobiblia: Refugio te lee la Biblia en voz alta.",
+    "- Elige los temas de tu versículo diario y la hora exacta del aviso.",
+    "- Configura Refugio a tu gusto al abrirla."
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.2/Refugio-1.2.2.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.3/Refugio-1.2.3.apk"
 }
