@@ -1,0 +1,37 @@
+# Refugio · avisos para iPhone y navegador
+#  - Cada hora (minuto 7): versículo del día para quien le toca a esa hora
+#  - A mano: pestaña Actions → "Avisos Refugio" → Run workflow → escribe el aviso de la iglesia
+name: Avisos Refugio
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      titulo:
+        description: 'Título del aviso (ej. Culto de hoy)'
+        required: false
+        default: 'Ministerios Casa de Refugio'
+      mensaje:
+        description: 'Mensaje para todos (vacío = manda el versículo del día a quien le toca)'
+        required: false
+        default: ''
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar
+        run: npm install --no-save web-push@4 fflate@0.8
+      - name: Enviar
+        env:
+          FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
+          VAPID_PUBLICA: ${{ secrets.VAPID_PUBLICA }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+          AVISO_TITULO: ${{ github.event.inputs.titulo }}
+          AVISO_MENSAJE: ${{ github.event.inputs.mensaje }}
+        run: node .github/avisos/enviar.mjs
