@@ -1,7 +1,7 @@
 /* Refugio · service worker (lo genera scripts/publicar-web.mjs; no editar el sw.js publicado)
  * - Guarda toda la app al instalarse: funciona sin internet.
  * - Cuando hay versión nueva, espera a que la persona toque "Actualizar". */
-const VERSION = '202612151911';
+const VERSION = '202612151950';
 const CACHE = 'refugio-' + VERSION;
 const ARCHIVOS = [
  "./",
@@ -16,35 +16,35 @@ const ARCHIVOS = [
  "./assets/splash-dark.png",
  "./assets/splash.png",
  "./assets/sql-wasm-browser.wasm",
+ "./chunk-17ZNcszx.js",
  "./chunk-1WgjXSTw.js",
- "./chunk-3xzi6AzP.js",
+ "./chunk-B0RhWVRT.js",
+ "./chunk-B5twIRgG.js",
  "./chunk-BB9wSFfZ.js",
- "./chunk-BKCkS4YU.js",
- "./chunk-BLm1hDdL.js",
- "./chunk-BmodJuRd.js",
- "./chunk-BvCuTb-p.js",
- "./chunk-C2Nksw9u.js",
- "./chunk-C3FsmLDz.js",
- "./chunk-CrZuxbd8.js",
- "./chunk-Cui9lWSx.js",
- "./chunk-CxP16bnI.js",
- "./chunk-DEJ1MCvN.js",
- "./chunk-DF8V9eBa.js",
- "./chunk-DPCeE7SB.js",
- "./chunk-DUpU4njR.js",
- "./chunk-DVbecOrE.js",
- "./chunk-DdD2JbRE.js",
- "./chunk-DpMBtWay.js",
- "./chunk-ZQ6IfxjS.js",
- "./chunk-nEwkmkmS.js",
- "./chunk-scngik9h.js",
- "./chunk-uHQ_2i_5.js",
+ "./chunk-BmcNClOB.js",
+ "./chunk-CA1bqooI.js",
+ "./chunk-CaEP05My.js",
+ "./chunk-CdfbTrFv.js",
+ "./chunk-CkbS114S.js",
+ "./chunk-CnTpsRiK.js",
+ "./chunk-DDIhahOd.js",
+ "./chunk-DKzyxBfw.js",
+ "./chunk-DQIMWGAh.js",
+ "./chunk-DUiaiwht.js",
+ "./chunk-DdHSk4jS.js",
+ "./chunk-DibksBA_.js",
+ "./chunk-DmfGLST5.js",
+ "./chunk-DrfHqab_.js",
+ "./chunk-DvuqeQkk.js",
+ "./chunk-KOrAKjKW.js",
+ "./chunk-R1reD0Z0.js",
+ "./chunk-d2nDKDLS.js",
  "./iconos/apple-touch-icon.png",
  "./iconos/icon-192.png",
  "./iconos/icon-512.png",
  "./iconos/icon-maskable-512.png",
  "./index.html",
- "./main-CDT6KNHA.js",
+ "./main-FTTUL3NQ.js",
  "./manifest.webmanifest",
  "./styles-N2VRQ7YZ.css"
 ];
@@ -88,13 +88,15 @@ self.addEventListener('push', (e) => {
   } catch {
     d = { cuerpo: e.data ? e.data.text() : '' };
   }
+  // puntito/número en el ícono de la app (iPhone y Windows); se borra al abrir Refugio
+  const marca = self.navigator.setAppBadge ? self.navigator.setAppBadge(1).catch(() => undefined) : Promise.resolve();
   e.waitUntil(
-    self.registration.showNotification(d.titulo || 'Refugio', {
+    marca.then(() => self.registration.showNotification(d.titulo || 'Refugio', {
       body: d.cuerpo || '',
       icon: 'iconos/icon-192.png',
       badge: 'iconos/icon-192.png',
       data: { url: d.url || './' },
-    }),
+    })),
   );
 });
 
