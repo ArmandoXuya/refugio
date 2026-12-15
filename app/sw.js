@@ -1,7 +1,7 @@
 /* Refugio · service worker (lo genera scripts/publicar-web.mjs; no editar el sw.js publicado)
  * - Guarda toda la app al instalarse: funciona sin internet.
  * - Cuando hay versión nueva, espera a que la persona toque "Actualizar". */
-const VERSION = '202612141811';
+const VERSION = '202612151857';
 const CACHE = 'refugio-' + VERSION;
 const ARCHIVOS = [
  "./",
@@ -18,33 +18,33 @@ const ARCHIVOS = [
  "./assets/sql-wasm-browser.wasm",
  "./chunk-1WgjXSTw.js",
  "./chunk-BB9wSFfZ.js",
- "./chunk-BEjG6v5w.js",
- "./chunk-BaPsaiVS.js",
- "./chunk-BbQ92Kha.js",
- "./chunk-Bf9N7tNe.js",
- "./chunk-C-yRHLiq.js",
- "./chunk-C1kP9LMj.js",
- "./chunk-CKEjZop6.js",
- "./chunk-CRKzJ9T4.js",
- "./chunk-CjShMzf8.js",
- "./chunk-Cjqdv6SP.js",
- "./chunk-ClGtnIab.js",
- "./chunk-D4x3bCtG.js",
- "./chunk-D9_6kjFl.js",
- "./chunk-DDNNSokH.js",
- "./chunk-DShlDrEj.js",
- "./chunk-DZAqwZKR.js",
- "./chunk-DoREvtMc.js",
- "./chunk-FTIVWBKo.js",
- "./chunk-VlbgLXTf.js",
- "./chunk-WmV03n3-.js",
- "./chunk-sPM7Rmc-.js",
+ "./chunk-BBprQS84.js",
+ "./chunk-BUIAZ1p_.js",
+ "./chunk-BdyzY9qN.js",
+ "./chunk-BhGIKS3d.js",
+ "./chunk-BlFMlZz0.js",
+ "./chunk-BmnpOdxS.js",
+ "./chunk-BrpCvJ-l.js",
+ "./chunk-Bv04S8xy.js",
+ "./chunk-Bz3UvJVu.js",
+ "./chunk-C3rIF1L4.js",
+ "./chunk-CKGdKU8i.js",
+ "./chunk-CP_mEXUr.js",
+ "./chunk-C_9rl6we.js",
+ "./chunk-DA1tydIr.js",
+ "./chunk-DhPGOb9Y.js",
+ "./chunk-DllE69ns.js",
+ "./chunk-DtXgFmeF.js",
+ "./chunk-DuvRn6Cr.js",
+ "./chunk-Lp9mQDb5.js",
+ "./chunk-iEcQEJzC.js",
+ "./chunk-tJDE5lx5.js",
  "./iconos/apple-touch-icon.png",
  "./iconos/icon-192.png",
  "./iconos/icon-512.png",
  "./iconos/icon-maskable-512.png",
  "./index.html",
- "./main-HX4X7QIZ.js",
+ "./main-ZMKJKXGY.js",
  "./manifest.webmanifest",
  "./styles-N2VRQ7YZ.css"
 ];
@@ -77,5 +77,34 @@ self.addEventListener('fetch', (e) => {
   }
   e.respondWith(
     caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then((r) => r || fetch(req)),
+  );
+});
+
+// ---------- Avisos (iPhone y navegador): versículo del día y avisos de la iglesia ----------
+self.addEventListener('push', (e) => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch {
+    d = { cuerpo: e.data ? e.data.text() : '' };
+  }
+  e.waitUntil(
+    self.registration.showNotification(d.titulo || 'Refugio', {
+      body: d.cuerpo || '',
+      icon: 'iconos/icon-192.png',
+      badge: 'iconos/icon-192.png',
+      data: { url: d.url || './' },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
+      const w = ws.find((c) => c.url.startsWith(self.registration.scope));
+      return w ? w.focus() : self.clients.openWindow(url);
+    }),
   );
 });

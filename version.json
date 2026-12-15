@@ -1,11 +1,9 @@
 {
-  "version": "1.2.3",
-  "codigo": 16,
-  "fecha": "2026-12-14",
+  "version": "1.2.4",
+  "codigo": 17,
+  "fecha": "2026-12-15",
   "notas": [
-    " - 🎧 Audiobiblia: Refugio te lee la Biblia en voz alta.",
-    "- Elige los temas de tu versículo diario y la hora exacta del aviso.",
-    "- Configura Refugio a tu gusto al abrirla."
+    "Avisos para web/Apple"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.3/Refugio-1.2.3.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.4/Refugio-1.2.4.apk"
 }
