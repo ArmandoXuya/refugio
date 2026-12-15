@@ -1,1 +1,0 @@
-import{$n as J,er as at}from"./main-CDT6KNHA.js";export{at as createGesture};
