@@ -1,7 +1,7 @@
 /* Refugio · service worker (lo genera scripts/publicar-web.mjs; no editar el sw.js publicado)
  * - Guarda toda la app al instalarse: funciona sin internet.
  * - Cuando hay versión nueva, espera a que la persona toque "Actualizar". */
-const VERSION = '202612151950';
+const VERSION = '202612162342';
 const CACHE = 'refugio-' + VERSION;
 const ARCHIVOS = [
  "./",
@@ -16,36 +16,37 @@ const ARCHIVOS = [
  "./assets/splash-dark.png",
  "./assets/splash.png",
  "./assets/sql-wasm-browser.wasm",
- "./chunk-17ZNcszx.js",
  "./chunk-1WgjXSTw.js",
- "./chunk-B0RhWVRT.js",
- "./chunk-B5twIRgG.js",
+ "./chunk-B09w6Qg1.js",
+ "./chunk-B1Qdb7c8.js",
+ "./chunk-BAbOuZcS.js",
  "./chunk-BB9wSFfZ.js",
- "./chunk-BmcNClOB.js",
- "./chunk-CA1bqooI.js",
- "./chunk-CaEP05My.js",
- "./chunk-CdfbTrFv.js",
- "./chunk-CkbS114S.js",
- "./chunk-CnTpsRiK.js",
- "./chunk-DDIhahOd.js",
- "./chunk-DKzyxBfw.js",
- "./chunk-DQIMWGAh.js",
- "./chunk-DUiaiwht.js",
- "./chunk-DdHSk4jS.js",
- "./chunk-DibksBA_.js",
- "./chunk-DmfGLST5.js",
- "./chunk-DrfHqab_.js",
- "./chunk-DvuqeQkk.js",
- "./chunk-KOrAKjKW.js",
- "./chunk-R1reD0Z0.js",
- "./chunk-d2nDKDLS.js",
+ "./chunk-BISmAwVT.js",
+ "./chunk-BIwZkL8C.js",
+ "./chunk-BQxp3JTa.js",
+ "./chunk-Bf1dOZKv.js",
+ "./chunk-C4hEtyzR.js",
+ "./chunk-CFEgGLxT.js",
+ "./chunk-CG2f3RQR.js",
+ "./chunk-CifgK0o5.js",
+ "./chunk-Crt18b5M.js",
+ "./chunk-Cv1SlClH.js",
+ "./chunk-CwJhJela.js",
+ "./chunk-D299CBDp.js",
+ "./chunk-D_9kvCyX.js",
+ "./chunk-Di4Gx7qq.js",
+ "./chunk-OTVuU6K-.js",
+ "./chunk-SZEjgd8_.js",
+ "./chunk-ZmGzyM2L.js",
+ "./chunk-yY93gHyy.js",
  "./iconos/apple-touch-icon.png",
  "./iconos/icon-192.png",
  "./iconos/icon-512.png",
  "./iconos/icon-maskable-512.png",
  "./index.html",
- "./main-FTTUL3NQ.js",
+ "./main-NZHHLNVH.js",
  "./manifest.webmanifest",
+ "./obs.html",
  "./styles-N2VRQ7YZ.css"
 ];
 
@@ -70,6 +71,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // Google, Drive, etc.: directo a internet
+  if (url.pathname.endsWith('/obs.html')) return; // proyección para OBS: siempre de internet
   // Pantallas de la app (/lectura, /ajustes…): siempre la misma página
   if (req.mode === 'navigate') {
     e.respondWith(caches.match('./index.html', { cacheName: CACHE }).then((r) => r || fetch(req)));

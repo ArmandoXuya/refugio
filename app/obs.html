@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refugio · Proyección para OBS</title>
+<!--
+  Refugio · proyección para OBS (Fuente de navegador, 1920 × 1080)
+  obs.html?sala=CODIGO&p=PROYECTO&k=APIKEY[&estilo=tercio|completa|texto][&escala=1]
+  Lo que se proyecta lo manda Refugio (Leer › seleccionar › Proyectar) desde el celular o la compu.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+  #escena { position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .caja { opacity: 0; transform: translateY(3vh); transition: opacity .45s ease, transform .45s ease; }
+  .caja.ver { opacity: 1; transform: none; }
+  .ref { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .ver-txt { line-height: 1.32; font-weight: 600; }
+  sup { font-size: .55em; font-weight: 800; margin-right: .2em; opacity: .85; }
+
+  /* Tercio inferior: franja abajo, sobre la cámara */
+  .tercio #escena { padding: 0 4vw 5vh; }
+  .tercio .caja { width: 100%; max-width: 88vw; box-sizing: border-box; padding: 2.2vh 2.6vw 2.4vh 3vw; border-radius: 1.4vw;
+    background: linear-gradient(100deg, rgba(14, 10, 24, .92), rgba(14, 10, 24, .78)); color: #fff;
+    border-left: .55vw solid var(--acento); box-shadow: 0 2vh 6vh rgba(0, 0, 0, .35); }
+  .tercio .ref { color: var(--acento); font-size: 1.45vw; margin-bottom: .8vh; }
+
+  /* Pantalla completa: para la pantalla del templo */
+  .completa #escena { align-items: center; padding: 6vh 8vw; background: radial-gradient(ellipse at 30% 20%, #2b1f3d 0%, #120d1c 60%, #0b0812 100%); }
+  .completa .caja { max-width: 84vw; text-align: center; color: #fff; }
+  .completa .ref { color: var(--acento); font-size: 2vw; margin-top: 4vh; }
+
+  /* Solo texto: letras con sombra, sin franja */
+  .texto #escena { padding: 0 6vw 7vh; }
+  .texto .caja { max-width: 86vw; text-align: center; color: #fff; text-shadow: 0 .25vw .6vw rgba(0, 0, 0, .9), 0 0 2vw rgba(0, 0, 0, .7); }
+  .texto .ref { font-size: 1.5vw; margin-top: 1.4vh; color: #fff; }
+
+  #estado { position: fixed; top: 1vh; left: 1vw; font: 600 14px system-ui; color: #fff; background: rgba(0, 0, 0, .55); padding: 6px 10px; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+<div id="escena"><div class="caja" id="caja"><div class="ver-txt" id="texto"></div><div class="ref" id="ref"></div></div></div>
+<div id="estado"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const sala = (q.get('sala') || '').trim();
+  const proyecto = q.get('p'), apiKey = q.get('k');
+  const estiloFijo = q.get('estilo');
+  const escala = Number(q.get('escala') || 1);
+  const acento = '#' + (q.get('color') || 'f59e0b').replace('#', '');
+  document.documentElement.style.setProperty('--acento', acento);
+  const $ = (id) => document.getElementById(id);
+  let ultimo = '';
+
+  function aviso(t) { $('estado').textContent = t; $('estado').style.display = t ? 'block' : 'none'; }
+  if (!sala || !proyecto || !apiKey) aviso('Refugio: falta la sala o la configuración en la dirección');
+
+  /** letra más chica mientras más largo el texto */
+  function tamano(estilo, largo) {
+    const t = { tercio: [2.6, 2.2, 1.85, 1.55], completa: [4.6, 3.8, 3.1, 2.5], texto: [2.8, 2.35, 1.95, 1.6] }[estilo] || [2.6, 2.2, 1.85, 1.55];
+    const i = largo < 120 ? 0 : largo < 220 ? 1 : largo < 360 ? 2 : 3;
+    return t[i] * escala + 'vw';
+  }
+
+  function mostrar(d) {
+    const estilo = estiloFijo || d.estilo || 'tercio';
+    document.body.className = estilo;
+    const caja = $('caja');
+    if (!d.visible || !d.texto) { caja.classList.remove('ver'); return; }
+    caja.classList.remove('ver');
+    setTimeout(() => {
+      $('texto').innerHTML = d.texto.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]).replace(/\[(\d+)\]/g, '<sup>$1</sup>');
+      $('texto').style.fontSize = tamano(estilo, d.texto.length);
+      $('ref').textContent = d.ref + (d.version ? ' · ' + d.version : '');
+      caja.classList.add('ver');
+    }, caja.classList.contains('ver') ? 350 : 0);
+  }
+
+  async function revisar() {
+    try {
+      const r = await fetch(`https://firestore.googleapis.com/v1/projects/${proyecto}/databases/(default)/documents/proyeccion/${encodeURIComponent(sala)}?key=${apiKey}`, { cache: 'no-store' });
+      if (r.status === 404) { aviso(''); return; }
+      const j = await r.json();
+      const f = j.fields || {};
+      const v = (x) => (x ? x.stringValue ?? x.booleanValue ?? '' : '');
+      const d = { ref: v(f.ref), texto: v(f.texto), version: v(f.version), estilo: v(f.estilo), visible: v(f.visible) === true, t: v(f.t) };
+      aviso('');
+      const firma = d.t + (estiloFijo || d.estilo) + d.visible;
+      if (firma !== ultimo) { ultimo = firma; mostrar(d); }
+    } catch (e) { aviso('Refugio: sin conexión…'); }
+  }
+  if (sala && proyecto && apiKey) { revisar(); setInterval(revisar, 1200); }
+</script>
+</body>
+</html>

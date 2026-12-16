@@ -1,9 +1,9 @@
 {
-  "version": "1.2.4",
-  "codigo": 17,
-  "fecha": "2026-12-15",
+  "version": "1.2.5",
+  "codigo": 18,
+  "fecha": "2026-12-16",
   "notas": [
-    "Avisos para web/Apple"
+    "Conexion con OBS para poder pasar la letra de los versos "
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.4/Refugio-1.2.4.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.5/Refugio-1.2.5.apk"
 }
