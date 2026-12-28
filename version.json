@@ -1,13 +1,11 @@
 {
-  "version": "1.2.6",
-  "codigo": 19,
+  "version": "1.2.7",
+  "codigo": 20,
   "fecha": "2026-12-28",
   "notas": [
-    "Notas del servicio: apunta cada culto; los versículos que buscas o proyectas se agregan solos ",
-    "Horarios de servicio: Refugio te pregunta si abres la nota del culto ",
-    "OBS En vivo: un toque al versículo y sale en pantalla; las flechas pasan de capítulo ",
-    "Buscar por Cercanía e Historias: «elías fuego» te lleva a 1 Reyes 18 ",
-    "Búsqueda con sinónimos: «bajó» también encuentra «descendió» "
+    "Planes de lectura con racha: los Evangelios en 30 días, la Biblia en un año y más",
+    "Comparte el versículo del día como imagen para tus Estados",
+    "Proyección para OBS, Wirecast, vMix o directo al proyector (se activa en Ajustes)"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.6/Refugio-1.2.6.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.7/Refugio-1.2.7.apk"
 }

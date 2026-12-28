@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refugio · Proyección para OBS</title>
+<title>Refugio · Proyección</title>
 <!--
   Refugio · proyección para OBS (Fuente de navegador, 1920 × 1080)
-  obs.html?sala=CODIGO&p=PROYECTO&k=APIKEY[&estilo=tercio|completa|texto][&escala=1]
+  obs.html?sala=CODIGO&p=PROYECTO&k=APIKEY[&estilo=tercio|completa|texto][&escala=1][&fondo=verde|negro]
+  Sirve en OBS, Wirecast, vMix (fondo transparente), en otros programas con chroma key (fondo=verde)
+  o directo en el proyector con el navegador a pantalla completa (fondo=negro).
   Lo que se proyecta lo manda Refugio (Leer › seleccionar › Proyectar) desde el celular o la compu.
 -->
 <style>
@@ -49,6 +51,8 @@
   const escala = Number(q.get('escala') || 1);
   const acento = '#' + (q.get('color') || 'f59e0b').replace('#', '');
   document.documentElement.style.setProperty('--acento', acento);
+  const fondo = { verde: '#00b140', negro: '#000' }[q.get('fondo') || ''];
+  if (fondo) { document.documentElement.style.background = fondo; document.body.style.background = fondo; }
   const $ = (id) => document.getElementById(id);
   let ultimo = '';
 
