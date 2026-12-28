@@ -1,9 +1,13 @@
 {
-  "version": "1.2.5",
-  "codigo": 18,
-  "fecha": "2026-12-16",
+  "version": "1.2.6",
+  "codigo": 19,
+  "fecha": "2026-12-28",
   "notas": [
-    "Conexion con OBS para poder pasar la letra de los versos "
+    "Notas del servicio: apunta cada culto; los versículos que buscas o proyectas se agregan solos ",
+    "Horarios de servicio: Refugio te pregunta si abres la nota del culto ",
+    "OBS En vivo: un toque al versículo y sale en pantalla; las flechas pasan de capítulo ",
+    "Buscar por Cercanía e Historias: «elías fuego» te lleva a 1 Reyes 18 ",
+    "Búsqueda con sinónimos: «bajó» también encuentra «descendió» "
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.5/Refugio-1.2.5.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.6/Refugio-1.2.6.apk"
 }
