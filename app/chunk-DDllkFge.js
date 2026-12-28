@@ -1,1 +1,0 @@
-import{ar as at,ir as J}from"./main-Z2T7GAHK.js";export{at as createGesture};
