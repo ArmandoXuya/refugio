@@ -1,0 +1,22 @@
+# Refugio · estadísticas anónimas
+#  Cada lunes, o a mano: pestaña Actions → "Estadísticas Refugio" → Run workflow.
+#  El resumen sale en la página de ese run (no se publica en ningún lado).
+name: Estadísticas Refugio
+
+on:
+  schedule:
+    - cron: '23 14 * * 1'
+  workflow_dispatch:
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Contar
+        env:
+          FIREBASE_CUENTA: ${{ secrets.FIREBASE_CUENTA }}
+        run: node .github/avisos/estadisticas.mjs
