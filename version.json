@@ -1,11 +1,12 @@
 {
-  "version": "1.2.7",
-  "codigo": 20,
+  "version": "1.2.8",
+  "codigo": 21,
   "fecha": "2026-12-28",
   "notas": [
-    "Planes de lectura con racha: los Evangelios en 30 días, la Biblia en un año y más",
-    "Comparte el versículo del día como imagen para tus Estados",
-    "Proyección para OBS, Wirecast, vMix o directo al proyector (se activa en Ajustes)"
+    "Mapa bíblico y línea del tiempo: toca un lugar y ve sus historias (funciona sin internet)",
+    "Comparte cualquier versículo como imagen desde Leer",
+    "Concordancia: mira en qué libros aparece lo que buscas",
+    "El aviso diario te recuerda la lectura de tu plan"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.7/Refugio-1.2.7.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.8/Refugio-1.2.8.apk"
 }
