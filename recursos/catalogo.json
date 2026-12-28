@@ -1,14 +1,5 @@
 [
   {
-    "id": "bibliadeloso",
-    "titulo": "Biblia del Oso (Casiodoro de Reina, 1569)",
-    "abreviatura": "OSO",
-    "tipo": "bbl",
-    "idioma": "es",
-    "tamano": 1987610,
-    "archivo": "bibliadeloso.zip"
-  },
-  {
     "id": "nuevo-testamento-pablo-besson",
     "titulo": "Nuevo Testamento de Pablo Besson (1919)",
     "abreviatura": "BES",
