@@ -1,7 +1,7 @@
 /* Refugio · service worker (lo genera scripts/publicar-web.mjs; no editar el sw.js publicado)
  * - Guarda toda la app al instalarse: funciona sin internet.
  * - Cuando hay versión nueva, espera a que la persona toque "Actualizar". */
-const VERSION = '202612282306';
+const VERSION = '202612290031';
 const CACHE = 'refugio-' + VERSION;
 const ARCHIVOS = [
  "./",
@@ -17,37 +17,37 @@ const ARCHIVOS = [
  "./assets/splash.png",
  "./assets/sql-wasm-browser.wasm",
  "./chunk-1WgjXSTw.js",
- "./chunk-5LzG-O0q.js",
- "./chunk-B3umLPiz.js",
- "./chunk-B8GKqy1y.js",
+ "./chunk-1nNn_xrx.js",
  "./chunk-BB9wSFfZ.js",
- "./chunk-Bxr57op1.js",
- "./chunk-C-I9e7UY.js",
- "./chunk-C1OtTwCc.js",
- "./chunk-C5vE-Dlf.js",
- "./chunk-CAMbqMPe.js",
- "./chunk-CCuNpO_R.js",
- "./chunk-CSGJMdYy.js",
- "./chunk-D6A4bPO3.js",
- "./chunk-DIP2kvD8.js",
- "./chunk-DSV8m1wU.js",
- "./chunk-Dg2O4zLI.js",
- "./chunk-DqWYNbwe.js",
- "./chunk-DuKl0zKw.js",
- "./chunk-DwdJL82V.js",
- "./chunk-Kpfv3KmQ.js",
- "./chunk-kj7JpyqF.js",
- "./chunk-pzfe7Nu8.js",
- "./chunk-qE7TiUGq.js",
+ "./chunk-BPuOYLQU.js",
+ "./chunk-BY1xTWHw.js",
+ "./chunk-BfUNNejU.js",
+ "./chunk-Bs_VF_qM.js",
+ "./chunk-C3xl2DB6.js",
+ "./chunk-CF_5K3kI.js",
+ "./chunk-CFm5Qwbm.js",
+ "./chunk-CHR4xJwu.js",
+ "./chunk-CJyl_MHv.js",
+ "./chunk-CLGm2TK5.js",
+ "./chunk-CXW8lTvF.js",
+ "./chunk-Cb6zL098.js",
+ "./chunk-CmBQ18CO.js",
+ "./chunk-DT8zjY34.js",
+ "./chunk-Dbvpmxt0.js",
+ "./chunk-Dd0J0TD1.js",
+ "./chunk-Dd9SKHpS.js",
+ "./chunk-DwGDpb09.js",
+ "./chunk-X0TuhKsw.js",
+ "./chunk-tg8iqHO3.js",
  "./iconos/apple-touch-icon.png",
  "./iconos/icon-192.png",
  "./iconos/icon-512.png",
  "./iconos/icon-maskable-512.png",
  "./index.html",
- "./main-6AATSM6J.js",
+ "./main-YYANZEIK.js",
  "./manifest.webmanifest",
  "./obs.html",
- "./styles-N2VRQ7YZ.css"
+ "./styles-IJCWDNZD.css"
 ];
 
 self.addEventListener('install', (e) => {

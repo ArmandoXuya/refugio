@@ -1,0 +1,1 @@
+import{_r as at,gr as J}from"./main-YYANZEIK.js";export{at as createGesture};

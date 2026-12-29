@@ -1,12 +1,14 @@
 {
-  "version": "1.2.8",
-  "codigo": 21,
+  "version": "1.2.9",
+  "codigo": 22,
   "fecha": "2026-12-28",
   "notas": [
-    "Mapa bíblico y línea del tiempo: toca un lugar y ve sus historias (funciona sin internet)",
-    "Comparte cualquier versículo como imagen desde Leer",
-    "Concordancia: mira en qué libros aparece lo que buscas",
-    "El aviso diario te recuerda la lectura de tu plan"
+    "Memoriza versículos con tarjetas y repaso espaciado",
+    "Trivia bíblica: pon a prueba lo que sabes",
+    "Etiquetas en tus resaltados (Promesas, Fe…) y la nueva pantalla Mis resaltados",
+    "La audiobiblia sigue leyendo con la pantalla apagada (Android)",
+    "Nuevo widget: tu plan de lectura en la pantalla de inicio",
+    "La app ya no se mete debajo de la barra de la hora y la batería"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.8/Refugio-1.2.8.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.2.9/Refugio-1.2.9.apk"
 }
