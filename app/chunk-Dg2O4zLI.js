@@ -1,1 +1,0 @@
-import{dr as J,fr as at}from"./main-6AATSM6J.js";export{at as createGesture};
