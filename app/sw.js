@@ -1,7 +1,7 @@
 /* Refugio · service worker (lo genera scripts/publicar-web.mjs; no editar el sw.js publicado)
  * - Guarda toda la app al instalarse: funciona sin internet.
  * - Cuando hay versión nueva, espera a que la persona toque "Actualizar". */
-const VERSION = '202612300323';
+const VERSION = '202612300332';
 const CACHE = 'refugio-' + VERSION;
 const ARCHIVOS = [
  "./",
