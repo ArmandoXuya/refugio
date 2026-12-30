@@ -1,6 +1,7 @@
 # Refugio · limpieza automática de la versión web
 # Cada vez que subes una carpeta "app" nueva, GitHub borra solito los archivos viejos
-# que ya no usa la app (los que no aparecen en la lista de app/sw.js).
+# que ya no usa la app. Conserva los de la versión nueva Y los de la anterior: así quien todavía
+# tenga abierta la versión anterior (o GitHub la siga sirviendo unos minutos) no se queda en blanco.
 # También lo puedes correr a mano: pestaña Actions → "Limpiar app web" → Run workflow.
 name: Limpiar app web
 
@@ -17,18 +18,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Borrar archivos que la app ya no usa
         run: |
           cat > /tmp/limpiar.mjs <<'FIN'
           import { readFileSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
           import { join, relative } from 'node:path';
+          import { execSync } from 'node:child_process';
           if (!existsSync('app/sw.js')) { console.log('No hay app/sw.js: nada que hacer'); process.exit(0); }
           const sw = readFileSync('app/sw.js', 'utf8');
           const m = sw.match(/const ARCHIVOS = (\[[\s\S]*?\]);/);
           if (!m) { console.log('No encontré la lista de archivos en sw.js: no borro nada'); process.exit(0); }
           const usados = new Set(JSON.parse(m[1]).map((f) => f.replace(/^\.\//, '')));
           if (usados.size < 5) { console.log('La lista se ve incompleta: no borro nada'); process.exit(0); }
+          // también los archivos de la versión anterior (el sw.js de antes)
+          try {
+            const commits = execSync('git log --format=%H -n 2 -- app/sw.js').toString().trim().split('\n');
+            if (commits[1]) {
+              const viejo = execSync(`git show ${commits[1]}:app/sw.js`).toString().match(/const ARCHIVOS = (\[[\s\S]*?\]);/);
+              if (viejo) for (const f of JSON.parse(viejo[1])) usados.add(f.replace(/^\.\//, ''));
+            }
+          } catch (e) { console.log('No pude leer la versión anterior: ' + e.message); }
           for (const f of ['sw.js', '404.html', 'index.html']) usados.add(f);
           let borrados = 0;
           (function recorrer(d) {
