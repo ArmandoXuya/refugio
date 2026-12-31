@@ -1,17 +1,16 @@
 {
-  "version": "1.3.2",
-  "codigo": 25,
-  "fecha": "2026-12-30",
+  "version": "1.3.3",
+  "codigo": 26,
+  "fecha": "2026-12-31",
   "notas": [
-    "Hoy cambia con la hora: amanecer en la mañana, cielo de tarde y noche estrellada, con su propio saludo",
-    "Mis logros: 18 insignias por tu constancia, planes, trivia, memorizar y notas (Hoy › Explora y aprende)",
-    "Portada de cada libro en el capítulo 1: autor, época, de qué trata y su versículo clave",
-    "Confeti al terminar un día del plan, el plan completo, una trivia perfecta o ganar un logro; la llama de la racha late",
-    "Transición suave al cambiar de pantalla",
-    "Notas: un versículo se junta con el anterior solo si es lo último y aún no le escribiste nada; si ya tiene tu reflexión o escribiste algo después, va en su propio bloque",
-    "Notas: el número del versículo siempre se ve, aunque sea uno solo",
-    "Notas: «Mi reflexión» se distingue del pasaje con su propio color",
-    "Trivia: las preguntas que fallaste vuelven a salir en tus rondas; si la aciertas, sale sola de «Mis errores»"
+    "¿Cómo te sientes hoy? En Hoy elige cómo estás y recibe versículos para ese momento",
+    "Mi progreso en la Biblia: marca cada capítulo leído y mira cuánto llevas de cada libro",
+    "Más planes de lectura: cortos (Salmos de consuelo, Héroes de la fe, Juan, Romanos, Proverbios…) y medianos (Pentateuco, Profetas menores…)",
+    "Notas: ponle título al crearla (si no, lleva la fecha y la hora) y deja presionada una tarjeta para moverla",
+    "Lectura inmersiva: al bajar leyendo se esconden las barras; al subir vuelven",
+    "Respaldo en Drive también al salir de la app si cambiaste algo (Android)",
+    "Trivia: preguntas mejor redactadas y 60 nuevas",
+    "4 logros nuevos de lectura"
   ],
-  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.3.2/Refugio-1.3.2.apk"
+  "apk": "https://github.com/ArmandoXuya/refugio/releases/download/v1.3.3/Refugio-1.3.3.apk"
 }

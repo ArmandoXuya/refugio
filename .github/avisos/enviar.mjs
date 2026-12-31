@@ -28,6 +28,19 @@ function diasDelPlan(id) {
   if (id === 'nt-90') return repartir(capsDe(40, 66), 90);
   if (id === 'salmos-proverbios-31') return repartir(capsDe(19, 19), 31).map((s, i) => [...s, [20, i + 1]]);
   if (id === 'biblia-365') return repartir(capsDe(1, 66), 365);
+  // planes cortos y medianos (deben ser iguales a src/app/shared/planes.ts de la app)
+  const escogidos = {
+    'consuelo-14': [[19, 23], [19, 27], [19, 34], [19, 37], [19, 40], [19, 46], [19, 62], [19, 73], [19, 84], [19, 91], [19, 103], [19, 121], [19, 139], [19, 145]],
+    'heroes-14': [[1, 6], [1, 12], [1, 22], [1, 50], [2, 3], [2, 14], [6, 6], [7, 7], [8, 1], [9, 17], [11, 18], [17, 4], [27, 6], [58, 11]],
+  };
+  if (escogidos[id]) return escogidos[id].map((c) => [c]);
+  const rangos = {
+    'carcel-15': [[...capsDe(49, 51), ...capsDe(57, 57)], 15], 'romanos-16': [capsDe(45, 45), 16], 'juan-21': [capsDe(43, 43), 21],
+    'hechos-28': [capsDe(44, 44), 28], 'proverbios-31': [capsDe(20, 20), 31], 'menores-35': [capsDe(28, 39), 35],
+    'evangelios-hechos-45': [capsDe(40, 44), 45], 'pentateuco-60': [capsDe(1, 5), 60], 'sabiduria-60': [capsDe(18, 22), 60],
+    'historicos-120': [capsDe(6, 17), 120],
+  };
+  if (rangos[id]) return repartir(...rangos[id]);
   return [];
 }
 function textoLectura(caps) {
